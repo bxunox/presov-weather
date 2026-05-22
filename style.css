@@ -1,0 +1,204 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --dim-text: #8e8e93;
+    --border-color: #333333;
+}
+
+/* Minimalist Reset & iOS Native Feel */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Removes blue tap flash */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    user-select: none; /* Prevents text selection like a real app */
+    -webkit-user-select: none;
+    overflow: hidden; /* Prevents full-page bounce scrolling */
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh; /* Dynamic viewport height handles Safari's bottom bar if used in browser */
+    padding: 20px;
+    padding-top: env(safe-area-inset-top, 40px); /* Respect iPhone Dynamic Island */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.location {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.current-weather {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main-temp {
+    font-size: 96px;
+    font-weight: 200;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.details {
+    font-size: 16px;
+    color: var(--dim-text);
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dot {
+    opacity: 0.5;
+}
+
+.sun-status {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.forecast {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.tabs button {
+    background: none;
+    border: none;
+    color: var(--dim-text);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    padding-bottom: 5px;
+}
+
+.tabs button.active {
+    color: var(--text-color);
+}
+
+.forecast-list {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth momentum scrolling on iOS */
+    padding-bottom: 30px;
+}
+
+/* Hide scrollbar for absolute minimalism */
+.forecast-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* Dynamic List Items (Will be populated by JS) */
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+/* Popup Modal Styles */
+dialog {
+    margin: auto;
+    border: none;
+    border-radius: 24px;
+    background-color: #1c1c1e; /* Dark gray native iOS modal color */
+    color: var(--text-color);
+    width: 85%;
+    max-width: 350px;
+    padding: 24px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #333333;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    border: none;
+    color: var(--dim-text);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#modal-title {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: var(--dim-text);
+}
+
+.modal-temp {
+    font-size: 64px;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.modal-details {
+    list-style: none;
+    font-size: 16px;
+    line-height: 2;
+    text-align: left;
+}
+
+.modal-details li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 0;
+}
+
+.modal-details li:last-child {
+    border-bottom: none;
+}
+
+.modal-sun {
+    justify-content: center !important;
+    font-weight: 500;
+    color: var(--dim-text);
+    padding-top: 15px !important;
+}

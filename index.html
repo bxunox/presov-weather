@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevents zooming and ensures proper scale on the iPhone screen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prešov Weather</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Specific Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="location">Prešov</h1>
+        </header>
+
+        <section class="current-weather">
+            <div class="main-temp" id="current-temp">--°</div>
+            <div class="details">
+                <span id="feels-like">Feels like --°</span>
+                <span class="dot">•</span>
+                <span id="rain-chance">Rain --%</span>
+                <span class="dot">•</span>
+                <span id="uv-index">UV --</span>
+            </div>
+            <div class="sun-status" id="sun-status">--</div>
+        </section>
+
+        <section class="forecast">
+            <div class="tabs">
+                <button id="tab-hourly" class="active">Hourly</button>
+                <button id="tab-daily">7-Day</button>
+            </div>
+            <!-- JavaScript will inject the hourly or daily list items here -->
+            <div id="forecast-list" class="forecast-list"></div>
+        </section>
+    </div>
+
+    <!-- Popup Modal -->
+    <dialog id="weather-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <h2 id="modal-title">--</h2>
+            <div class="modal-temp" id="modal-temp">--°</div>
+            <ul class="modal-details">
+                <li><span>Feels like</span> <span id="modal-feels">--°</span></li>
+                <li><span>Rain chance</span> <span id="modal-rain">--%</span></li>
+                <li><span>UV Index</span> <span id="modal-uv">--</span></li>
+                <li id="modal-sun-status" class="modal-sun">--</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
